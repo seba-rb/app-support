@@ -1,0 +1,38 @@
+:root { color-scheme: light dark; --paper:#f6f3ea; --ink:#242620; --sub:#595a50; --line:#24262034; --accent:#9b361c; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper:#1c1b19; --ink:#f6f3ea; --sub:#cec9bd; --line:#f6f3ea38; --accent:#ffa681; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.58 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+body > * { max-width:67rem; margin-inline:auto; width:calc(100% - 3rem); }
+:focus-visible { outline:3px solid currentColor; outline-offset:6px; }
+a { color:var(--accent); text-underline-offset:0.24em; overflow-wrap:anywhere; }
+a:hover,summary:hover { text-decoration:underline; }
+nav, footer, .brand { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; }
+nav, footer { justify-content:space-between; padding-block:1.6rem; }
+nav { border-bottom:1px solid var(--line); }
+.brand { color:var(--ink); text-decoration:none; font:600 1.7rem/1 Georgia,serif; letter-spacing:-.04em; gap:.7rem; }
+.brand img { width:2.6rem; height:2.6rem; border-radius:22%; }
+main { padding-block:clamp(2rem,6vw,5rem); }
+main.support { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(2rem,7vw,6rem); }
+main.policy { max-width:42rem; }
+h1,h2 { line-height:1.1; text-wrap:balance; }
+h1 { font:600 clamp(2.45rem,5vw,4rem)/1.07 Georgia,serif; letter-spacing:-.048em; margin:0 0 1.7rem; }
+h2 { font-size:1.2rem; margin:2.1rem 0 .5rem; }
+p { margin:0 0 .9rem; color:var(--sub); }
+details { border-top:1px solid var(--line); }
+details:last-of-type { border-bottom:1px solid var(--line); }
+summary { cursor:pointer; font-weight:600; padding-block:1.15rem; list-style:none; display:flex; justify-content:space-between; gap:1em; align-items:baseline; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:'+'; color:var(--accent); font-weight:400; }
+details[open] summary::after { content:'−'; }
+details p { max-width:55ch; padding-bottom:.6rem; }
+figure { margin:0; }
+figure img { display:block; width:100%; height:auto; box-shadow:0 8px 24px #211f1726, 0 1px 3px #211f1736; }
+figcaption { padding-top:1rem; color:var(--sub); font-size:.94rem; }
+footer { border-top:1px solid var(--line); color:var(--sub); }
+@media (max-width:46rem) {
+  main.support { grid-template-columns:minmax(0,1fr); }
+  figure { max-width:26rem; }
+  body > * { width:calc(100% - 2.4rem); }
+}
